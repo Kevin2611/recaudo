@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=1024">
+
   <title>Hoja de Recaudo - Libertadores del Valle</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
@@ -16,9 +17,16 @@
     .meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:16px}
     .meta .field{display:flex;flex-direction:column}
     .field label{font-weight:600;font-size:14px}
-    .field input{padding:6px;border:1px solid #ccc;border-radius:4px;font-size:16px}
+    .field input,
+    .field select {
+      padding:6px;
+      border:1px solid #ccc;
+      border-radius:4px;
+      font-size:16px;
+      width:100%;
+    }
 
-    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px;}
     th,td{border:1px solid #222;padding:6px;text-align:center}
     th{background:#efefef}
     .left{text-align:left}
@@ -49,19 +57,32 @@
 <body>
   <div class="sheet" id="sheet">
     <header>
-      <h1>COMPAÑÍA DE TRANSPORTES<br>LIBERTADORES DEL VALLE S.A.<br>HOJA DE RECAUDO</h1>
+      <h1>COMPAÑIA DE TRANSPORTES<br>LIBERTADORES DEL VALLE S.A.<br>HOJA DE RECAUDO</h1>
       <div class="meta">
-        <div class="field"><label>Ruta</label><input id="ruta" value="LOMA"></div>
-        <div class="field"><label>Unidad Nº</label><input id="unidad" value="29"></div>
-        <div class="field"><label>Registro Municipal</label><input id="registro" value="3597"></div>
-        <div class="field"><label>Fecha</label><input id="fecha" type="date" value="2025-09-14"></div>
+        <div class="field">
+          <label>Ruta</label>
+          <select id="ruta">
+            <option value="">Seleccione una ruta</option>
+            <option>Amaguaña</option>
+            <option>Argelia</option>
+            <option>San Juan</option>
+            <option>Sta Isabel – Fajardo</option>
+            <option>Dean Bajo – Catolica</option>
+            <option>Sta Isabel – Magdalena</option>
+            <option>San Miguel – Armenia</option>
+          </select>
+        </div>
+
+        <div class="field"><label>Unidad Nº</label><input id="unidad" value="43"></div>
+        <div class="field"><label>Registro Municipal</label><input id="registro" value="3671"></div>
+        <div class="field"><label>Fecha</label><input id="fecha" type="date" value=""></div>
       </div>
     </header>
 
     <section style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
       <div style="flex:1;min-width:220px">
-        <div class="field"><label>Conductor</label><input id="conductor" value="Cesar Galárraga"></div>
-        <div class="field" style="margin-top:6px"><label>Ayudante</label><input id="ayudante" value="Elsa Vásconez"></div>
+        <div class="field"><label>Conductor</label><input id="conductor" value=""></div>
+        <div class="field" style="margin-top:6px"><label>Ayudante</label><input id="ayudante" value=""></div>
       </div>
       <div style="min-width:240px">
         <div class="field"><label>Firma responsable</label><input id="firma"></div>
@@ -87,13 +108,13 @@
                 <td rowspan="2">${i}</td>
                 <td class="left">SUBIDA</td>
                 <td><input class="hora" type="time"></td>
-                <td><input class="recaudo" type="number" min="0" value="0"></td>
+                <td><input class="recaudo" type="number" min="0" value=""></td>
                 <td rowspan="2"><input class="total-vuelta" type="number" value="0" readonly></td>
               </tr>
               <tr>
                 <td class="left">BAJADA</td>
                 <td><input class="hora" type="time"></td>
-                <td><input class="recaudo" type="number" min="0" value="0"></td>
+                <td><input class="recaudo" type="number" min="0" value=""></td>
               </tr>
             `);
           }
@@ -104,23 +125,23 @@
     <div class="totals">
       <div class="card">
         <h3>Kilometraje</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <div style="flex:1"><label class="small">Inicial</label><input id="km-inicial" type="number"></div>
-          <div style="flex:1"><label class="small">Final</label><input id="km-final" type="number"></div>
-          <div style="flex:1"><label class="small">Total</label><input id="km-total" type="number" readonly></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div><label class="small">Inicial</label><input id="km-inicial" type="number"></div>
+          <div><label class="small">Final</label><input id="km-final" type="number"></div>
+          <div><label class="small">Total</label><input id="km-total" type="number" readonly></div>
         </div>
       </div>
 
       <div class="card">
         <h3>Gastos</h3>
         <div style="display:grid;grid-template-columns:1fr 90px;gap:6px;align-items:center">
-          <label>Conductor:</label><input id="g-conductor" type="number" value="0">
-          <label>Ayudante:</label><input id="g-ayudante" type="number" value="0">
-          <label>Diesel:</label><input id="g-diesel" type="number" value="32">
-          <label>Alimentación:</label><input id="g-alimentacion" type="number" value="12">
-          <label>Minutos:</label><input id="g-minutos" type="number" value="0">
-          <label>Peaje:</label><input id="g-peaje" type="number" value="0">
-          <label>Mantenimiento:</label><input id="g-mantenimiento" type="number" value="0">
+          <label>Conductor:</label><input id="g-conductor" type="number" value="">
+          <label>Ayudante:</label><input id="g-ayudante" type="number" value="">
+          <label>Diesel:</label><input id="g-diesel" type="number" value="">
+          <label>Alimentación:</label><input id="g-alimentacion" type="number" value="">
+          <label>Minutos:</label><input id="g-minutos" type="number" value="">
+          <label>Peaje:</label><input id="g-peaje" type="number" value="">
+          <label>Mantenimiento:</label><input id="g-mantenimiento" type="number" value="">
           <label style="font-weight:700">Total Gastos:</label><input id="total-gastos" type="number" readonly>
         </div>
       </div>
@@ -202,22 +223,36 @@
       });
     }
 
+    function exportarCanvas(canvas, filename, pdf=false){
+  const { jsPDF } = window.jspdf;
+
+  // 👉 Ya no rotamos el canvas, lo dejamos como está
+  if(pdf){
+    const pdfDoc = new jsPDF({orientation:'portrait',unit:'px',format:[canvas.width,canvas.height]});
+    pdfDoc.addImage(canvas.toDataURL('image/png'),'PNG',0,0,canvas.width,canvas.height);
+    pdfDoc.save(filename+".pdf");
+  }else{
+    const url = canvas.toDataURL('image/png');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename+".png";
+    a.click();
+  }
+}
+
+
     document.getElementById('btn-export-image').addEventListener('click', ()=>{
       ocultarBotones(()=>html2canvas(document.getElementById('sheet'),{scale:2}).then(canvas=>{
-        const url = canvas.toDataURL('image/png');
-        const a = document.createElement('a'); a.href = url; a.download = 'hoja_recaudo.png'; a.click();
+        exportarCanvas(canvas,'hoja_recaudo',false);
       }));
     });
 
     document.getElementById('btn-export-pdf').addEventListener('click', ()=>{
       ocultarBotones(()=>html2canvas(document.getElementById('sheet'),{scale:2}).then(canvas=>{
-        const imgData = canvas.toDataURL('image/png');
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({orientation:'portrait',unit:'px',format:[canvas.width,canvas.height]});
-        pdf.addImage(imgData,'PNG',0,0,canvas.width,canvas.height);
-        pdf.save('hoja_recaudo.pdf');
+        exportarCanvas(canvas,'hoja_recaudo',true);
       }));
     });
   </script>
 </body>
 </html>
+
