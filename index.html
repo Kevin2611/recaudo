@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hoja de Recaudo - Libertadores del Valle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#f7d38d;--border:#222;--muted:#666}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Arial,sans-serif}
+    body{margin:0;padding:16px;background:#f3f4f6;color:#111;font-size:16px}
+    .sheet{max-width:920px;margin:0 auto;background:#fff;padding:14px;border:2px solid var(--border)}
+    header{text-align:center}
+    header h1{margin:0;font-size:22px;line-height:1.3;font-weight:700}
+
+    .meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:16px}
+    .meta .field{display:flex;flex-direction:column}
+    .field label{font-weight:600;font-size:14px}
+    .field input{padding:6px;border:1px solid #ccc;border-radius:4px;font-size:16px}
+
+    table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+    th,td{border:1px solid #222;padding:6px;text-align:center}
+    th{background:#efefef}
+    .left{text-align:left}
+
+    .totals{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;font-size:16px}
+    .card{flex:1;min-width:200px;padding:10px;border:1px solid #ddd;border-radius:6px;background:#fafafa}
+    .card h3{margin:0 0 8px 0;font-size:16px}
+    .money{font-weight:700;font-size:20px}
+
+    .actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+    button{padding:8px 12px;border-radius:6px;border:1px solid #888;background:#fff;cursor:pointer;font-size:15px}
+    button.primary{background:#111;color:#fff;border-color:#111}
+
+    @media(max-width:720px){
+      th,td{font-size:14px}
+      .meta{flex-direction:column;align-items:stretch}
+      header h1{font-size:20px}
+    }
+
+    .net-box{background:var(--accent);padding:8px;border-radius:4px;text-align:center}
+    input[type="number"], input[type="time"]{padding:4px;border:1px solid #ccc;border-radius:4px;width:100%;font-size:16px}
+    input[readonly]{background:transparent;border:none;font-weight:700;text-align:center;font-size:18px}
+    .total-vuelta{font-size:20px;font-weight:700}
+    #neto{font-size:24px;font-weight:800}
+    .oculto{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="sheet" id="sheet">
+    <header>
+      <h1>COMPAÑÍA DE TRANSPORTES<br>LIBERTADORES DEL VALLE S.A.<br>HOJA DE RECAUDO</h1>
+      <div class="meta">
+        <div class="field"><label>Ruta</label><input id="ruta" value="LOMA"></div>
+        <div class="field"><label>Unidad Nº</label><input id="unidad" value="29"></div>
+        <div class="field"><label>Registro Municipal</label><input id="registro" value="3597"></div>
+        <div class="field"><label>Fecha</label><input id="fecha" type="date" value="2025-09-14"></div>
+      </div>
+    </header>
+
+    <section style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:220px">
+        <div class="field"><label>Conductor</label><input id="conductor" value="Cesar Galárraga"></div>
+        <div class="field" style="margin-top:6px"><label>Ayudante</label><input id="ayudante" value="Elsa Vásconez"></div>
+      </div>
+      <div style="min-width:240px">
+        <div class="field"><label>Firma responsable</label><input id="firma"></div>
+      </div>
+    </section>
+
+    <!-- tabla de vueltas -->
+    <table id="tabla-vueltas">
+      <thead>
+        <tr>
+          <th style="width:6%">Vueltas</th>
+          <th style="width:34%">Subidas / Bajadas</th>
+          <th style="width:18%">Hora</th>
+          <th style="width:20%">Recaudo</th>
+          <th style="width:22%">Total Recaudo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <script>
+          for(let i=1;i<=7;i++){
+            document.write(`
+              <tr>
+                <td rowspan="2">${i}</td>
+                <td class="left">SUBIDA</td>
+                <td><input class="hora" type="time"></td>
+                <td><input class="recaudo" type="number" min="0" value="0"></td>
+                <td rowspan="2"><input class="total-vuelta" type="number" value="0" readonly></td>
+              </tr>
+              <tr>
+                <td class="left">BAJADA</td>
+                <td><input class="hora" type="time"></td>
+                <td><input class="recaudo" type="number" min="0" value="0"></td>
+              </tr>
+            `);
+          }
+        </script>
+      </tbody>
+    </table>
+
+    <div class="totals">
+      <div class="card">
+        <h3>Kilometraje</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div style="flex:1"><label class="small">Inicial</label><input id="km-inicial" type="number"></div>
+          <div style="flex:1"><label class="small">Final</label><input id="km-final" type="number"></div>
+          <div style="flex:1"><label class="small">Total</label><input id="km-total" type="number" readonly></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Gastos</h3>
+        <div style="display:grid;grid-template-columns:1fr 90px;gap:6px;align-items:center">
+          <label>Conductor:</label><input id="g-conductor" type="number" value="0">
+          <label>Ayudante:</label><input id="g-ayudante" type="number" value="0">
+          <label>Diesel:</label><input id="g-diesel" type="number" value="32">
+          <label>Alimentación:</label><input id="g-alimentacion" type="number" value="12">
+          <label>Minutos:</label><input id="g-minutos" type="number" value="0">
+          <label>Peaje:</label><input id="g-peaje" type="number" value="0">
+          <label>Mantenimiento:</label><input id="g-mantenimiento" type="number" value="0">
+          <label style="font-weight:700">Total Gastos:</label><input id="total-gastos" type="number" readonly>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Totales</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:flex;justify-content:space-between"><span>Total Recaudado</span><span id="total-abajo" class="money">0</span></div>
+          <div style="display:flex;justify-content:space-between"><span>Total Gastos</span><span id="gastos-panel" class="money">0</span></div>
+          <div class="net-box">
+            <div class="small">Neto a depositar</div>
+            <div id="neto">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <label>Observaciones</label>
+      <textarea id="observaciones" style="width:100%;min-height:56px;font-size:16px"></textarea>
+    </div>
+
+    <div class="actions" id="acciones">
+      <button id="btn-save">Guardar (local)</button>
+      <div style="display:flex;gap:6px">
+        <button id="btn-export-image">Exportar como Imagen</button>
+        <button id="btn-export-pdf" class="primary">Exportar como PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script>
+    function toNumber(v){return Number(v)||0}
+
+    function recalcular(){
+      const rows = Array.from(document.querySelectorAll('#tabla-vueltas tbody tr'));
+      for(let i=0;i<rows.length;i+=2){
+        const r1 = rows[i];
+        const r2 = rows[i+1];
+        const rec1 = toNumber(r1.querySelector('.recaudo').value);
+        const rec2 = toNumber(r2.querySelector('.recaudo').value);
+        const total = rec1+rec2;
+        const totalField = r1.querySelector('.total-vuelta');
+        if(totalField) totalField.value = total;
+      }
+
+      const totals = Array.from(document.querySelectorAll('.total-vuelta')).map(i=>toNumber(i.value));
+      const sumaArriba = totals.reduce((a,b)=>a+b,0);
+      document.getElementById('total-abajo').textContent = sumaArriba;
+
+      const gfields = ['g-conductor','g-ayudante','g-diesel','g-alimentacion','g-minutos','g-peaje','g-mantenimiento'];
+      let totalG=0;
+      gfields.forEach(id=> totalG += toNumber(document.getElementById(id).value));
+      document.getElementById('total-gastos').value = totalG;
+      document.getElementById('gastos-panel').textContent = totalG;
+
+      const neto = sumaArriba - totalG;
+      document.getElementById('neto').textContent = neto;
+
+      const kmIni = toNumber(document.getElementById('km-inicial').value);
+      const kmFin = toNumber(document.getElementById('km-final').value);
+      document.getElementById('km-total').value = kmFin ? (kmFin - kmIni) : 0;
+    }
+
+    document.addEventListener('input', recalcular);
+    recalcular();
+
+    function ocultarBotones(tempFn){
+      return new Promise((resolve)=>{
+        const acciones = document.getElementById('acciones');
+        acciones.classList.add('oculto');
+        tempFn().then(()=>{
+          acciones.classList.remove('oculto');
+          resolve();
+        });
+      });
+    }
+
+    document.getElementById('btn-export-image').addEventListener('click', ()=>{
+      ocultarBotones(()=>html2canvas(document.getElementById('sheet'),{scale:2}).then(canvas=>{
+        const url = canvas.toDataURL('image/png');
+        const a = document.createElement('a'); a.href = url; a.download = 'hoja_recaudo.png'; a.click();
+      }));
+    });
+
+    document.getElementById('btn-export-pdf').addEventListener('click', ()=>{
+      ocultarBotones(()=>html2canvas(document.getElementById('sheet'),{scale:2}).then(canvas=>{
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({orientation:'portrait',unit:'px',format:[canvas.width,canvas.height]});
+        pdf.addImage(imgData,'PNG',0,0,canvas.width,canvas.height);
+        pdf.save('hoja_recaudo.pdf');
+      }));
+    });
+  </script>
+</body>
+</html>
